@@ -1,0 +1,542 @@
+{
+  "datasets": [
+    {
+      "name": "91621eab",
+      "displayName": "dataset 1",
+      "queryLines": [
+        "SELECT driver_name, nationality, total_carreras, \r\n",
+        "       total_puntos, victorias, podios, promedio_posicion\r\n",
+        "FROM gold_driver_ranking\r\n",
+        "ORDER BY victorias DESC\r\n",
+        "LIMIT 20"
+      ],
+      "catalog": "workspace",
+      "schema": "default"
+    },
+    {
+      "name": "803de09b",
+      "displayName": "Top Fifteen Formula One Constructors by Victories and Stats",
+      "queryLines": [
+        "SELECT constructor_name, constructor_nationality,\r\n",
+        "       total_puntos, victorias, podios, total_pilotos\r\n",
+        "FROM gold_constructor_ranking\r\n",
+        "ORDER BY victorias DESC\r\n",
+        "LIMIT 15"
+      ]
+    },
+    {
+      "name": "01be1c17",
+      "displayName": "Seasonal Racing Stats Overview Dataset",
+      "queryLines": [
+        "SELECT year, total_carreras, total_pilotos, \r\n",
+        "       total_constructores, promedio_puntos_carrera\r\n",
+        "FROM gold_seasons_analysis\r\n",
+        "WHERE year >= 1950\r\n",
+        "ORDER BY year"
+      ]
+    },
+    {
+      "name": "e3655865",
+      "displayName": "Top Twenty Fastest Pitstop Averages by Constructor and Year",
+      "queryLines": [
+        "SELECT constructor_name, year,\r\n",
+        "       ROUND(AVG(promedio_duracion_seg), 2) AS avg_pit_seg,\r\n",
+        "       ROUND(MIN(pit_mas_rapido_seg), 2)    AS mejor_pit_seg\r\n",
+        "FROM gold_pitstops_analysis\r\n",
+        "GROUP BY constructor_name, year\r\n",
+        "ORDER BY avg_pit_seg ASC\r\n",
+        "LIMIT 20"
+      ]
+    },
+    {
+      "name": "8239694d",
+      "displayName": "Top Twenty Consistent Formula One Drivers and Teams",
+      "queryLines": [
+        "SELECT driver_name, constructor_name, year,\r\n",
+        "       ROUND(AVG(promedio_vuelta_seg), 2)  AS promedio_seg,\r\n",
+        "       ROUND(AVG(consistencia_stddev), 2)  AS consistencia,\r\n",
+        "       SUM(total_vueltas)                  AS total_vueltas\r\n",
+        "FROM gold_laptimes_analysis\r\n",
+        "GROUP BY driver_name, constructor_name, year\r\n",
+        "HAVING SUM(total_vueltas) > 500\r\n",
+        "ORDER BY consistencia ASC\r\n",
+        "LIMIT 50"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "a76b8acb",
+      "displayName": "F1 Analytics Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "3a0b76dd",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "803de09b",
+                  "fields": [
+                    {
+                      "name": "constructor_name",
+                      "expression": "`constructor_name`"
+                    },
+                    {
+                      "name": "victorias",
+                      "expression": "`victorias`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": " Victorias por Constructor",
+                "showTitle": true
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "constructor_name",
+                  "displayName": "Constructor",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "victorias",
+                  "displayName": "Victorias",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 9,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "d6d5ff98",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "91621eab",
+                  "fields": [
+                    {
+                      "name": "victorias",
+                      "expression": "`victorias`"
+                    },
+                    {
+                      "name": "driver_name",
+                      "expression": "`driver_name`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Top 20 Pilotos con Más Victorias",
+                "showTitle": true
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "victorias",
+                  "displayName": "Victorias",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "driver_name",
+                  "displayName": "Piloto",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 9,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "8ed4894c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "01be1c17",
+                  "fields": [
+                    {
+                      "name": "year",
+                      "expression": "`year`"
+                    },
+                    {
+                      "name": "total_carreras",
+                      "expression": "`total_carreras`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Evolución de la F1 por Temporada",
+                "showTitle": true
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "year",
+                  "displayName": "Año",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "total_carreras",
+                  "displayName": "Total Carreras",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "pitstops_viz",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e3655865",
+                  "fields": [
+                    {
+                      "name": "constructor_name",
+                      "expression": "`constructor_name`"
+                    },
+                    {
+                      "name": "avg_pit_seg",
+                      "expression": "`avg_pit_seg`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "⏱️ Promedio Pit Stop por Constructor",
+                "showTitle": true
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "constructor_name",
+                  "displayName": "Constructor",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg_pit_seg",
+                  "displayName": "Promedio Pit Stop (seg)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 14,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "consistency_viz",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8239694d",
+                  "fields": [
+                    {
+                      "name": "consistencia",
+                      "expression": "`consistencia`"
+                    },
+                    {
+                      "name": "driver_name",
+                      "expression": "`driver_name`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": " Pilotos Más Consistentes",
+                "showTitle": true
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "consistencia",
+                  "displayName": "Consistencia",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "driver_name",
+                  "displayName": "Piloto",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "a0241d1e",
+            "queries": [
+              {
+                "name": "dashboards/01f137973a441ba5b20ff14f7592dd95/datasets/01f137989c5817b4ba0a3226e209c6d9_year",
+                "query": {
+                  "datasetName": "01be1c17",
+                  "fields": [
+                    {
+                      "name": "min(year)",
+                      "expression": "MIN(`year`)"
+                    },
+                    {
+                      "name": "max(year)",
+                      "expression": "MAX(`year`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "range-slider",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "year",
+                    "queryName": "dashboards/01f137973a441ba5b20ff14f7592dd95/datasets/01f137989c5817b4ba0a3226e209c6d9_year"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 10,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "44d5078e",
+            "queries": [
+              {
+                "name": "dashboards/01f137973a441ba5b20ff14f7592dd95/datasets/01f1379896dd110d90d22327fcc86ea0_constructor_nationality",
+                "query": {
+                  "datasetName": "803de09b",
+                  "fields": [
+                    {
+                      "name": "constructor_nationality",
+                      "expression": "`constructor_nationality`"
+                    },
+                    {
+                      "name": "constructor_nationality_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "constructor_nationality",
+                    "queryName": "dashboards/01f137973a441ba5b20ff14f7592dd95/datasets/01f1379896dd110d90d22327fcc86ea0_constructor_nationality"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "011677dd",
+            "queries": [
+              {
+                "name": "dashboards/01f137973a441ba5b20ff14f7592dd95/datasets/01f13798ac7b148e80a7dad2e32aa1dd_constructor_name",
+                "query": {
+                  "datasetName": "8239694d",
+                  "fields": [
+                    {
+                      "name": "constructor_name",
+                      "expression": "`constructor_name`"
+                    },
+                    {
+                      "name": "constructor_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "constructor_name",
+                    "queryName": "dashboards/01f137973a441ba5b20ff14f7592dd95/datasets/01f13798ac7b148e80a7dad2e32aa1dd_constructor_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 20,
+            "width": 5,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "8e7810c5",
+            "queries": [
+              {
+                "name": "dashboards/01f137973a441ba5b20ff14f7592dd95/datasets/01f13798ac7b148e80a7dad2e32aa1dd_year",
+                "query": {
+                  "datasetName": "8239694d",
+                  "fields": [
+                    {
+                      "name": "min(year)",
+                      "expression": "MIN(`year`)"
+                    },
+                    {
+                      "name": "max(year)",
+                      "expression": "MAX(`year`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "range-slider",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "year",
+                    "queryName": "dashboards/01f137973a441ba5b20ff14f7592dd95/datasets/01f13798ac7b148e80a7dad2e32aa1dd_year"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 20,
+            "width": 7,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "5978042d",
+      "displayName": "Global Filters",
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
