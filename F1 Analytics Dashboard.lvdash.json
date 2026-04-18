@@ -2,7 +2,7 @@
   "datasets": [
     {
       "name": "91621eab",
-      "displayName": "dataset 1",
+      "displayName": "Top Twenty Formula One Drivers by Wins and Stats",
       "queryLines": [
         "SELECT driver_name, nationality, total_carreras, \r\n",
         "       total_puntos, victorias, podios, promedio_posicion\r\n",
@@ -119,8 +119,8 @@
           "position": {
             "x": 0,
             "y": 7,
-            "width": 9,
-            "height": 6
+            "width": 6,
+            "height": 8
           }
         },
         {
@@ -226,64 +226,7 @@
           },
           "position": {
             "x": 0,
-            "y": 14,
-            "width": 6,
-            "height": 6
-          }
-        },
-        {
-          "widget": {
-            "name": "pitstops_viz",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "e3655865",
-                  "fields": [
-                    {
-                      "name": "constructor_name",
-                      "expression": "`constructor_name`"
-                    },
-                    {
-                      "name": "avg_pit_seg",
-                      "expression": "`avg_pit_seg`"
-                    }
-                  ],
-                  "disaggregated": true
-                }
-              }
-            ],
-            "spec": {
-              "version": 3,
-              "frame": {
-                "title": "⏱️ Promedio Pit Stop por Constructor",
-                "showTitle": true
-              },
-              "widgetType": "bar",
-              "encodings": {
-                "x": {
-                  "fieldName": "constructor_name",
-                  "displayName": "Constructor",
-                  "scale": {
-                    "type": "categorical"
-                  }
-                },
-                "y": {
-                  "fieldName": "avg_pit_seg",
-                  "displayName": "Promedio Pit Stop (seg)",
-                  "scale": {
-                    "type": "quantitative"
-                  }
-                },
-                "label": {
-                  "show": false
-                }
-              }
-            }
-          },
-          "position": {
-            "x": 6,
-            "y": 14,
+            "y": 16,
             "width": 6,
             "height": 6
           }
@@ -337,7 +280,7 @@
           },
           "position": {
             "x": 0,
-            "y": 21,
+            "y": 23,
             "width": 12,
             "height": 6
           }
@@ -382,8 +325,8 @@
           },
           "position": {
             "x": 0,
-            "y": 13,
-            "width": 10,
+            "y": 15,
+            "width": 6,
             "height": 1
           }
         },
@@ -472,7 +415,7 @@
           },
           "position": {
             "x": 0,
-            "y": 20,
+            "y": 22,
             "width": 5,
             "height": 1
           }
@@ -517,9 +460,63 @@
           },
           "position": {
             "x": 5,
-            "y": 20,
+            "y": 22,
             "width": 7,
             "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "c9a99700",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "803de09b",
+                  "fields": [
+                    {
+                      "name": "constructor_name",
+                      "expression": "`constructor_name`"
+                    },
+                    {
+                      "name": "victorias",
+                      "expression": "`victorias`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "🏎️ Top 15 Escuderías por Victorias",
+                "showTitle": true
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "constructor_name",
+                  "displayName": "Constructor",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "victorias",
+                  "displayName": "Victorias",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 15,
+            "width": 6,
+            "height": 7
           }
         }
       ],
